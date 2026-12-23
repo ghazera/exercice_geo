@@ -1,0 +1,146 @@
+:root {
+  --fond: #e9e9e9;
+  --bleu: #224a75;
+  --bordure: #999999;
+  --eco: #e6f2e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0.75rem;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background-color: var(--fond);
+  color: #222222;
+}
+
+.conteneur {
+  max-width: 62rem;
+  margin: 0 auto;
+}
+
+/* en-tête et sections */
+.site-header,
+section,
+.site-footer {
+  background-color: #ffffff;
+  border: 1px solid var(--bordure);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+h1, h2 {
+  margin-top: 0;
+  color: var(--bleu);
+}
+
+h2 {
+  border-bottom: 1px solid var(--bordure);
+  padding-bottom: 0.3rem;
+}
+
+p, li {
+  max-width: 68ch;
+}
+
+.maj, .note, .site-footer {
+  font-size: 0.9rem;
+  color: #444444;
+}
+
+a {
+  color: var(--bleu);
+}
+
+/* menu mobile-first */
+.menu ul {
+  list-style: none;
+  padding: 0.5rem 0 0 0;
+  margin: 0.5rem 0 0 0;
+  border-top: 1px solid var(--bordure);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* tableau */
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: bold;
+  margin-bottom: 0.4rem;
+}
+
+th, td {
+  border: 1px solid var(--bordure);
+  padding: 0.45rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background-color: var(--bleu);
+  color: #ffffff;
+}
+
+/* cartes des offres */
+.grille-offres {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.carte {
+  border: 1px solid var(--bordure);
+  background-color: #f5f5f5;
+  padding: 0.75rem;
+}
+
+.carte h3 {
+  margin-top: 0;
+}
+
+.carte-eco {
+  background-color: var(--eco);
+  border-color: #2f6f4e;
+}
+
+.prix {
+  font-weight: bold;
+}
+
+.lien-source {
+  margin-bottom: 0;
+  font-size: 0.88rem;
+}
+
+/* grand écran (mobile-first) */
+@media (min-width: 45rem) {
+  .menu ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+  }
+
+  .grille-offres,
+  .grille-sources {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+}

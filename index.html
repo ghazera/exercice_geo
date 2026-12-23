@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<!--
+  TP HTML5 / CSS3 / GEO - Comparateur d'offres d'hébergement web
+
+  Veille rapide GEO (4 critères retenus avec mes mots) :
+  1. Appuyer le texte sur des chiffres et des sources nommées : selon
+     Aggarwal et al. (2024), citer des experts (+40,9 %), des stats
+     (~+31 %) ou des sources (+27,5 %) augmente la visibilité dans les
+     réponses IA. À l'inverse, bourrer des mots-clés la fait baisser (-8,3 %).
+  2. Poser des questions concrètes en titre et répondre tout de suite :
+     d'après Chen & Koudas (oct. 2026), bien aligner le titre et le
+     paragraphe qui suit avec la question posée aide l'IA à reprendre le passage.
+  3. Garder un HTML sémantique simple (sans JS) : d'après Google Search
+     Central, un code clair (header, nav, main, section, article, table)
+     suffit. Pas besoin de créer un fichier llms.txt.
+  4. Dater les repères et préciser le contexte (HT/TTC, devise, limites) :
+     les prix bougent vite, indiquer la date de relevé évite les erreurs.
+
+  Sources de la veille :
+  - https://arxiv.org/abs/2311.09735
+  - https://arxiv.org/abs/2610.15033
+  - https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+  - https://cxl.com/blog/generative-engine-optimization-geo-what-it-is-and-what-the-research-says-works/
+  - https://geoaura.world/blog/schema-org-for-geo-complete-guide
+-->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparateur d'hébergement web (2026)</title>
+  <meta name="description" content="Comparatif de quatre offres d'hébergement web en décembre 2026 : o2switch, OVHcloud VPS-1, Kinsta Single 35k et Infomaniak.">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="conteneur">
+      <h1>Comparateur d'offres d'hébergement web (2026)</h1>
+      <p class="intro">
+        Sur quatre offres représentatives en décembre 2026, OVHcloud VPS-1 (3,81 € HT/mois) propose le tarif
+        le plus bas avec accès root, Infomaniak (5,75 € HT/mois) publie ses indicateurs énergétiques,
+        o2switch (7,00 € HT/mois) couvre plusieurs sites sans administration serveur et Kinsta (dès 30 $/mois)
+        prend en charge l'infogérance WordPress.
+      </p>
+      <p class="maj">Repères publics relevés le <time datetime="2026-12-23">23 décembre 2026</time> (hors remises de première année).</p>
+
+      <nav class="menu">
+        <ul>
+          <li><a href="#comparatif">Tableau</a></li>
+          <li><a href="#offres">Les 4 offres</a></li>
+          <li><a href="#choix">Quel choix ?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur">
+
+    <section id="comparatif">
+      <h2>Comment se comparent les 4 offres en 2026 ?</h2>
+      <p>
+        Entre le VPS non managé et le WordPress infogéré, le tarif standard va de 3,81 € HT/mois (OVHcloud VPS-1)
+        à environ 30 $/mois en dollars américains (Kinsta Single 35k). Les deux offres mutualisées classiques ou
+        éco-responsables se situent entre 5,75 € HT/mois (Infomaniak) et 7,00 € HT/mois (o2switch).
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Comparatif de quatre hébergements web (données relevées le 23/12/2026)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Offre</th>
+              <th scope="col">Type</th>
+              <th scope="col">Prix indicatif</th>
+              <th scope="col">Stockage &amp; ressources</th>
+              <th scope="col">Gestion / lieu</th>
+              <th scope="col">Limites</th>
+              <th scope="col">Public cible</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">o2switch Unique Grow</th>
+              <td>Mutualisé</td>
+              <td>7,00 € HT/mois (100,80 € TTC/an*)</td>
+              <td>NVMe illimité, 8 threads CPU, 16 Go RAM, sites et BDD illimités, 4 lunes</td>
+              <td>cPanel, domaine offert 1 an, WAF TigerProtect, support 24/7* - France</td>
+              <td>Pas d'accès root, ressources partagées</td>
+              <td>Blogs, portfolios, plusieurs petits sites PHP/MySQL</td>
+            </tr>
+            <tr>
+              <th scope="row">OVHcloud VPS-1</th>
+              <td>VPS</td>
+              <td>3,81 € HT/mois (4,57 € TTC/mois*)</td>
+              <td>40 Go SSD NVMe, 2 vCores, 4 Go RAM, trafic illimité (500 Mbit/s)</td>
+              <td>Non managé (accès root Linux/Windows), sauvegarde hebdo, anti-DDoS - France</td>
+              <td>Mises à jour et sécurité à gérer soi-même, domaine et mails non inclus</td>
+              <td>Développeurs, projets Docker, API ou apprentissage Linux</td>
+            </tr>
+            <tr>
+              <th scope="row">Kinsta Single 35k</th>
+              <td>Managé WordPress</td>
+              <td>Dès 30 $/mois (350 $/an, facturé en USD)</td>
+              <td>10 Go SSD, 1 site WordPress, 35 000 visites/mois, 125 Go CDN Cloudflare</td>
+              <td>Infogérance WP, staging, sauvegardes 14 j, SSL gratuit - Cloud global</td>
+              <td>WordPress seul, dépassements payants (0,50 $/1 000 visites ou 20 $/20 Go)</td>
+              <td>Sites WordPress professionnels sans équipe technique</td>
+            </tr>
+            <tr>
+              <th scope="row">Infomaniak Hébergement Web</th>
+              <td>Éco-responsable</td>
+              <td>5,75 € HT/mois (6,90 € TTC/mois, annuel*)</td>
+              <td>250 Go SSD, jusqu'à 20 sites, BDD et trafic illimités</td>
+              <td>Clé en main, sauvegardes auto, SSL Let's Encrypt - Suisse</td>
+              <td>Plafond de 250 Go et 20 sites, domaine et boîtes mail en option</td>
+              <td>Associations, PME ou projets cherchant une sobriété documentée</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        * Les montants TTC supposent une TVA française de 20 %. Pour o2switch, les sauvegardes et le SSL dépendent de la doc produit.
+        Pour Infomaniak, la page suisse officielle affiche la gamme dès CHF 10,91/mois selon la devise et la formule, tandis que
+        les guides français de décembre 2026 relèvent 5,75 € HT/mois en facturation annuelle.
+      </p>
+    </section>
+
+    <section id="offres">
+      <h2>Que propose chaque offre concrètement ?</h2>
+      <p>
+        Chaque type d'hébergement arbitre entre trois critères : le coût mensuel, le contrôle technique (accès root ou non)
+        et le temps passé à maintenir le serveur. Les fiches ci-dessous résument les points vérifiés par offre.
+      </p>
+
+      <div class="grille-offres">
+        <article class="carte">
+          <h3>o2switch - Offre Unique Grow</h3>
+          <p class="prix">7,00 € HT/mois (renouvellement identique)</p>
+          <ul>
+            <li>Espace NVMe, sites, bases de données et boîtes e-mail illimités.</li>
+            <li>8 threads CPU, 16 Go de RAM et 16 Mo/s d'I/O sur plateforme mutualisée.</li>
+            <li>Nom de domaine offert la première année, hébergement en France.</li>
+          </ul>
+          <p><strong>Limite :</strong> l'offre o2switch ne donne pas d'accès root pour installer n'importe quel service système.</p>
+          <p class="lien-source"><a href="https://faq.o2switch.fr/espace-client/offre/offre-unique-grow/">Documentation o2switch (9 déc. 2026)</a></p>
+        </article>
+
+        <article class="carte">
+          <h3>OVHcloud - VPS-1</h3>
+          <p class="prix">3,81 € HT/mois (4,57 € TTC/mois)</p>
+          <ul>
+            <li>Accès administrateur (root) sous Linux ou Windows, frais d'installation offerts.</li>
+            <li>2 vCores, 4 Go de RAM, 40 Go SSD NVMe et bande passante de 500 Mbit/s.</li>
+            <li>Sauvegarde hebdomadaire et protection anti-DDoS incluses.</li>
+          </ul>
+          <p><strong>Limite :</strong> le VPS-1 n'est pas infogéré ; les mises à jour et le pare-feu restent à la charge du client.</p>
+          <p class="lien-source"><a href="https://www.ovhcloud.com/fr/vps/unmetered-vps/">Page OVHcloud VPS</a></p>
+        </article>
+
+        <article class="carte">
+          <h3>Kinsta - Single 35k</h3>
+          <p class="prix">Dès 30 $/mois (350 $/an en USD)</p>
+          <ul>
+            <li>Infogérance WordPress complète, migrations gratuites et environnement de staging.</li>
+            <li>CDN Cloudflare (260+ sites, 125 Go/mois) et garantie anti-piratage.</li>
+            <li>Sauvegardes quotidiennes conservées 14 jours et outil Kinsta APM.</li>
+          </ul>
+          <p><strong>Limite :</strong> Kinsta Single 35k est réservé à WordPress (pas de Multisite) et facture tout dépassement de trafic ou de disque.</p>
+          <p class="lien-source">
+            <a href="https://kinsta.com/fr/tarifs/">Tarifs Kinsta</a> |
+            <a href="https://kinsta.com/docs/billing/wordpress-hosting-plans/overages/">Doc Overages (9 mars 2026)</a>
+          </p>
+        </article>
+
+        <article class="carte carte-eco">
+          <h3>Infomaniak - Hébergement Web</h3>
+          <p class="prix">5,75 € HT/mois (6,90 € TTC/mois)</p>
+          <ul>
+            <li>100 % d'électricité renouvelable et PUE moyen de 1,085 (rapport 2024).</li>
+            <li>WUE de 0,015 (2023) et 65 % de l'électricité du datacenter D4 valorisée en chaleur (2024).</li>
+            <li>250 Go SSD, 20 sites maximum, données en Suisse sans frais de sortie (egress).</li>
+          </ul>
+          <p><strong>Limite :</strong> l'hébergement Infomaniak plafonne à 250 Go et 20 sites, avec domaine et e-mails en option.</p>
+          <p class="lien-source"><a href="https://www.infomaniak.com/fr/rapport-impact">Rapport d'impact Infomaniak</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="choix">
+      <h2>Quel hébergement choisir selon son projet ?</h2>
+      <p>
+        Aucun hébergeur ne convient à tous les usages : le choix dépend surtout du nombre de sites à héberger,
+        du budget annuel et du niveau de compétence en administration système.
+      </p>
+      <ul class="liste-choix">
+        <li><strong>Plusieurs sites ou portfolio (budget simple) :</strong> o2switch Unique Grow (7,00 € HT/mois) évite de payer un abonnement par projet.</li>
+        <li><strong>API, Docker ou test serveur Linux :</strong> OVHcloud VPS-1 (3,81 € HT/mois) donne l'accès root à prix réduit, contre un suivi technique personnel.</li>
+        <li><strong>Site WordPress critique sans admin système :</strong> Kinsta Single 35k (350 $/an) délègue la sécurité et le cache, mais coûte nettement plus cher.</li>
+        <li><strong>Association ou démarche environnementale chiffrée :</strong> Infomaniak (5,75 € HT/mois) documente publiquement son PUE, son WUE et la chaleur récupérée.</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>Questions fréquentes</h2>
+
+      <h3>Quelle différence entre un hébergement mutualisé et un VPS ?</h3>
+      <p>
+        Dans un hébergement mutualisé comme o2switch, plusieurs clients partagent la même machine mais l'hébergeur
+        s'occupe des mises à jour système. Un VPS comme OVHcloud VPS-1 réserve des ressources virtuelles avec accès root,
+        mais oblige le client à assurer la maintenance et la sécurité du serveur.
+      </p>
+
+      <h3>Un hébergement WordPress managé vaut-il son prix ?</h3>
+      <p>
+        Pour un blog personnel ou un projet étudiant, un hébergement managé (dès 30 $/mois chez Kinsta) revient trois
+        à cinq fois plus cher qu'un mutualisé sans être indispensable. Pour un site commercial sans équipe technique,
+        le gain de temps sur les sauvegardes, la sécurité et les performances peut justifier l'écart.
+      </p>
+
+      <h3>Comment vérifier si un hébergeur est éco-responsable ?</h3>
+      <p>
+        Un hébergeur éco-responsable publie des indicateurs mesurés : le PUE (efficacité énergétique, proche de 1,1
+        pour les meilleurs centres), le WUE (consommation d'eau), l'origine renouvelable de l'électricité et la part
+        de chaleur récupérée. Infomaniak publie par exemple ces mesures dans son rapport d'impact annuel.
+      </p>
+
+      <h3>Faut-il un fichier llms.txt pour être repris par une IA ?</h3>
+      <p>
+        Pour Google Search, le fichier llms.txt n'est pas nécessaire : la documentation officielle de Google Search Central
+        indique que les fonctions d'IA générative de Google n'utilisent pas llms.txt. Un HTML sémantique clair et des
+        données exactes restent la base.
+      </p>
+    </section>
+
+    <section id="sources">
+      <h2>Sources et origine des repères</h2>
+      <p>
+        Les tarifs et caractéristiques présentés sur cette page sont des données réelles issues des sites officiels
+        ou guides datés ci-dessous, vérifiées le <time datetime="2026-12-23">23 décembre 2026</time>. Seul le passage
+        du HT au TTC en euros repose sur une hypothèse de TVA française à 20 %.
+      </p>
+
+      <div class="grille-sources">
+        <div>
+          <h3>Hébergeurs</h3>
+          <ul>
+            <li>o2switch : <a href="https://faq.o2switch.fr/espace-client/offre/offre-unique-grow/">FAQ Offre Unique Grow</a> (9 déc. 2026), <a href="https://www.o2switch.fr/hebergement-illimite/">Site officiel</a></li>
+            <li>OVHcloud : <a href="https://www.ovhcloud.com/fr/vps/unmetered-vps/">VPS-1</a>, <a href="https://www.ovhcloud.com/fr/vps/vps-france/">VPS France</a>, <a href="https://blog.ovhcloud.com/fr/posts/pricing-evolution-of-public-cloud-bare-metal-and-vps-at-ovhcloud/">Blog tarifs (5 mars 2026)</a></li>
+            <li>Kinsta : <a href="https://kinsta.com/fr/tarifs/">Tarifs</a>, <a href="https://kinsta.com/docs/billing/wordpress-hosting-plans/overages/">Overages (9 mars 2026)</a>, <a href="https://www.whtop.com/plans/kinsta.com/51239">WHTop (8 déc. 2026)</a>, <a href="https://wpsymposium.com/hosting/kinsta-review/">WPSymposium (28 oct. 2026)</a></li>
+            <li>Infomaniak : <a href="https://www.infomaniak.com/fr/hebergement/hebergement-web">Hébergement Web</a>, <a href="https://www.infomaniak.com/fr/rapport-impact">Rapport d'impact</a>, <a href="https://news.infomaniak.com/data-center-bulle-gruyere-energie/">Datacenter D4 (13 nov. 2026)</a>, <a href="https://www.newp.fr/actualites/creation-refonte/web-hosting/avis-infomaniak-hebergement/">Newp (20 déc. 2026)</a>, <a href="https://infoswitch.fr/blog/tarifs-infomaniak-prix-services">Infoswitch (22 janv. 2026)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Veille GEO</h3>
+          <ul>
+            <li>Aggarwal et al. (KDD 2024) : <a href="https://arxiv.org/abs/2311.09735">arXiv:2311.09735</a></li>
+            <li>Chen &amp; Koudas (oct. 2026) : <a href="https://arxiv.org/abs/2610.15033">arXiv:2610.15033</a></li>
+            <li>Google Search Central : <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">AI Optimization Guide</a></li>
+            <li>CXL (nov. 2026) : <a href="https://cxl.com/blog/generative-engine-optimization-geo-what-it-is-and-what-the-research-says-works/">Research-Backed Guide</a></li>
+            <li>GeoAura (2026) : <a href="https://geoaura.world/blog/schema-org-for-geo-complete-guide">Schema.org for GEO</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="conteneur">
+      <p>TP AUDIT</p>
+    </div>
+  </footer>
+
+</body>
+</html>
